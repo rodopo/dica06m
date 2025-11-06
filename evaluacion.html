@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluación - Sistema de Evaluación</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* ============================================ */
+        /* 🎨 ESTILOS GESTOR-USUARIOS UTT */
+        /* ============================================ */
+
+        /* RESET Y BASE - Estilo Gestor */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Helvetica, Arial, sans-serif !important;
+            background: #ffffff !important;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            margin: 0;
+        }
+
+        .main-content {
+            flex: 1;
+            background: #ffffff;
+        }
+
+        /* HEADER ESTILO GESTOR-USUARIOS */
+        .header-principal {
+            background-color: #1ab192 !important;
+            background-image: none !important;
+            color: white;
+            padding: 0.25rem 2rem !important;
+            width: 100%;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1) !important;
+            position: relative;
+        }
+
+        .header-principal::before {
+            display: none !important;
+        }
+
+        .header-principal .contenedor {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 80px;
+            max-width: 100%;
+            padding: 0;
+            gap: 0;
+        }
+
+        .header-logo {
+            width: auto !important;
+            height: 100px !important;
+            background: transparent !important;
+            border-radius: 0 !important;
+            padding: 0 !important;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25) !important;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header-logo img {
+            height: 100px !important;
+            width: auto !important;
+            object-fit: contain !important;
+            border-radius: 2px;
+        }
+
+        .header-principal h1,
+        .header-principal p,
+        .header-principal > div > div:not(.header-logo) {
+            display: none !important;
+        }
+
+        /* NAVBAR ESTILO BOOTSTRAP/GESTOR */
+        .navbar-sistema {
+            background: white !important;
+            border-bottom: 1px solid #ddd !important;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.05) !important;
+            position: sticky;
+            top: 0;
+            z-index: 998;
+            padding: 0 !important;
+        }
+
+        .navbar-content {
+            max-width: 100% !important;
+            margin: 0 !important;
+            padding: 0 2rem !important;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: nowrap;
+            gap: 20px;
+        }
+
+        .navbar-menu {
+            list-style: none;
+            display: flex;
+            padding: 0 !important;
+            margin: 0 !important;
+            gap: 0;
+        }
+
+        .navbar-menu li {
+            margin: 0;
+        }
+
+        .navbar-menu li a {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px !important;
+            color: #555 !important;
+            text-decoration: none;
+            font-weight: 500 !important;
+            font-size: 0.95em;
+            transition: all 0.2s ease !important;
+            border-bottom: 2px solid transparent !important;
+            border-radius: 0 !important;
+            background: transparent !important;
+        }
+
+        .navbar-menu li a::before {
+            display: none !important;
+        }
+
+        .navbar-menu li a:hover {
+            color: #1ab192 !important;
+            background: #f8f9fa !important;
+            border-bottom-color: #1ab192 !important;
+            transform: none !important;
+        }
+
+        .navbar-menu li a.active {
+            color: #1ab192 !important;
+            background: rgba(26, 177, 146, 0.05) !important;
+            border-bottom-color: #1ab192 !important;
+            font-weight: 600 !important;
+        }
+
+        .navbar-menu li a i {
+            margin-right: 8px;
+            font-size: 1em;
+        }
+
+        /* CONTENEDOR PRINCIPAL */
+        .contenedor {
+            max-width: 1200px !important;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* CARDS/TARJETAS ESTILO GESTOR */
+        .card-info,
+        .card-form,
+        .card-tabla {
+            background-color: #f5f5f5 !important;
+            padding: 25px 35px !important;
+            border-radius: 15px !important;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1) !important;
+            margin-bottom: 25px;
+            border: none !important;
+            transition: transform 0.2s ease;
+        }
+
+        .card-info:hover,
+        .card-form:hover,
+        .card-tabla:hover {
+            transform: translateY(-2px);
+        }
+
+        .card-info h2,
+        .card-form h2,
+        .card-tabla h2 {
+            text-align: center;
+            font-family: Helvetica, Arial, sans-serif;
+            font-weight: bold !important;
+            font-size: 1.6em !important;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ccc !important;
+            padding-bottom: 10px;
+            color: #000 !important;
+            display: block !important;
+            gap: 0;
+        }
+
+        .card-info h2 i,
+        .card-form h2 i,
+        .card-tabla h2 i {
+            display: none !important;
+        }
+
+        /* BOTONES ESTILO GESTOR */
+        button,
+        .btn,
+        .btn-principal,
+        .btn-exportar,
+        .btn-guardar {
+            background-color: #1ab192 !important;
+            color: white !important;
+            padding: 10px 20px !important;
+            border: none !important;
+            border-radius: 5px !important;
+            font-weight: bold !important;
+            font-size: 1em !important;
+            cursor: pointer;
+            transition: background-color 0.3s ease !important;
+            box-shadow: none !important;
+        }
+
+        button:hover,
+        .btn:hover,
+        .btn-principal:hover,
+        .btn-exportar:hover,
+        .btn-guardar:hover {
+            background-color: #138a75 !important;
+            transform: none !important;
+        }
+
+        /* INPUTS Y SELECTS ESTILO GESTOR */
+        input[type="text"],
+        input[type="number"],
+        input[type="email"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 8px 10px !important;
+            border: 1px solid #ccc !important;
+            border-radius: 4px !important;
+            font-family: Helvetica, Arial, sans-serif;
+            font-size: 1em;
+            box-sizing: border-box;
+            background: white !important;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none !important;
+            border-color: #1ab192 !important;
+            box-shadow: 0 0 0 2px rgba(26, 177, 146, 0.2) !important;
+        }
+
+        /* LABELS */
+        label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 5px;
+            font-family: Helvetica, Arial, sans-serif;
+            color: #333;
+        }
+
+        /* FOOTER ESTILO GESTOR-USUARIOS */
+        .footer-utt {
+            text-align: center;
+            background-color: #1ab192 !important;
+            background-image: none !important;
+            color: white;
+            padding: 1rem 2rem !important;
+            width: 100%;
+            box-shadow: none !important;
+            margin-top: 40px;
+        }
+
+        .footer-content {
+            max-width: 100%;
+            margin: 0;
+            padding: 0;
+            display: block !important;
+            text-align: center;
+        }
+
+        .footer-content p,
+        .footer-copyright,
+        .footer-help {
+            font-size: 14px;
+            margin: 0.25rem 0;
+            padding: 0;
+            display: block;
+        }
+
+        .footer-help a {
+            color: white !important;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .footer-help a:hover {
+            opacity: 0.85;
+            text-decoration: underline;
+        }
+
+        /* BOTÓN DE AYUDA FLOTANTE ESTILO GESTOR */
+        .footer-help-icon {
+            position: fixed;
+            right: 10px;
+            bottom: 10px;
+            height: 60px;
+            width: 60px;
+            background-color: #168971 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            padding: 0;
+            border-radius: 50% !important;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2) !important;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 999;
+            border: none;
+        }
+
+        .footer-help-icon i {
+            font-size: 30px !important;
+            color: white !important;
+            filter: invert() !important;
+        }
+
+        .footer-help-icon:hover {
+            background-color: #0f6655 !important;
+            transform: scale(1.05);
+        }
+
+        /* 🎨 NAVBAR MEJORADO CON FORMATO ACTIVO */
+        .navbar-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .navbar-menu {
+            display: flex;
+            list-style: none;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        /* FORMATO ACTIVO EN NAVBAR */
+        .formato-activo-navbar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(26, 177, 146, 0.1);
+            padding: 8px 15px;
+            border-radius: 8px;
+            border: 1px solid #1ab192;
+            font-size: 0.9em;
+        }
+
+        .formato-activo-navbar i {
+            color: #1ab192;
+            font-size: 1.1em;
+        }
+
+        .formato-texto {
+            color: #333;
+            font-weight: 500;
+            max-width: 300px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .btn-cambiar-formato {
+            background: #1ab192 !important;
+            color: white !important;
+            border: none;
+            padding: 6px 12px !important;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9em !important;
+        }
+
+        .btn-cambiar-formato:hover {
+            background: #138a75 !important;
+        }
+
+        .btn-cambiar-formato i {
+            margin: 0;
+        }
+
+        /* Contenedor de estadísticas */
+        .estadisticas-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .tarjeta-estadistica {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-left: 5px solid #1ab192;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .tarjeta-estadistica:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .tarjeta-estadistica.aprobados {
+            border-left-color: #28a745;
+        }
+
+        .tarjeta-estadistica.reprobados {
+            border-left-color: #dc3545;
+        }
+
+        .tarjeta-estadistica.promedio {
+            border-left-color: #17a2b8;
+        }
+
+        .tarjeta-estadistica-icono {
+            font-size: 48px;
+            opacity: 0.8;
+        }
+
+        .tarjeta-estadistica.total .tarjeta-estadistica-icono { color: #1ab192; }
+        .tarjeta-estadistica.promedio .tarjeta-estadistica-icono { color: #17a2b8; }
+        .tarjeta-estadistica.aprobados .tarjeta-estadistica-icono { color: #28a745; }
+        .tarjeta-estadistica.reprobados .tarjeta-estadistica-icono { color: #dc3545; }
+
+        .tarjeta-estadistica-info {
+            flex: 1;
+        }
+
+        .tarjeta-estadistica-titulo {
+            font-size: 13px;
+            color: #6c757d;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            letter-spacing: 0.5px;
+        }
+
+        .tarjeta-estadistica-valor {
+            font-size: 36px;
+            font-weight: 700;
+            line-height: 1;
+            color: #212529;
+        }
+
+        /* Tabs de unidades */
+        .tabs-unidades-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            padding: 0;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .tabs-header {
+            display: flex;
+            flex-wrap: wrap;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-bottom: 3px solid #1ab192;
+            padding: 10px;
+            gap: 8px;
+        }
+
+        .tab-button {
+            background: #ffffff;
+            border: 2px solid #dee2e6;
+            color: #495057;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .tab-button:hover {
+            background: #f8f9fa;
+            border-color: #1ab192;
+            transform: translateY(-2px);
+        }
+
+        .tab-button.active {
+            background: linear-gradient(135deg, #1ab192 0%, #16957a 100%);
+            color: white;
+            border-color: #1ab192;
+            box-shadow: 0 4px 12px rgba(26, 177, 146, 0.3);
+        }
+
+        .tab-button i {
+            font-size: 16px;
+        }
+
+        .tabs-body {
+            padding: 30px;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ⚡ BOTÓN APLICAR A TODOS */
+        .btn-aplicar-todos {
+            position: absolute;
+            top: 3px;
+            right: 3px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 3px 6px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 10px;
+            transition: all 0.3s ease;
+            opacity: 0.6;
+        }
+
+        .btn-aplicar-todos:hover {
+            background: rgba(26, 177, 146, 0.9);
+            border-color: #1ab192;
+            opacity: 1;
+            transform: scale(1.1);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+        }
+
+        .btn-aplicar-todos i {
+            font-size: 9px;
+        }
+
+        .btn-aplicar-rowspan {
+            top: 5px;
+            right: 5px;
+        }
+
+        /* Tabla de evaluación */
+        .tabla-evaluacion {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .tabla-evaluacion thead th {
+            background: #495057;
+            color: white;
+            padding: 12px 8px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 12px;
+            border: 1px solid #dee2e6;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .tabla-evaluacion .header-row-1 th {
+            background: #343a40;
+        }
+
+        .tabla-evaluacion .header-row-2 th {
+            background: #495057;
+        }
+
+        .tabla-evaluacion .bg-actividades {
+            background-color: #e3f2fd !important;
+            color: #1976d2;
+        }
+
+        .tabla-evaluacion .bg-resultados {
+            background-color: #fff3e0 !important;
+            color: #f57c00;
+        }
+
+        .tabla-evaluacion .bg-saber {
+            background-color: #f3e5f5 !important;
+            color: #7b1fa2;
+        }
+
+        .tabla-evaluacion .bg-ser {
+            background-color: #e8f5e9 !important;
+            color: #388e3c;
+        }
+
+        .tabla-evaluacion tbody td {
+            padding: 10px 8px;
+            border: 1px solid #dee2e6;
+            text-align: center;
+        }
+
+        .tabla-evaluacion .nombre-estudiante {
+            text-align: left;
+            font-weight: 600;
+            color: #212529;
+            white-space: nowrap;
+        }
+
+        .tabla-evaluacion .input-calificacion {
+            width: 60px;
+            padding: 6px;
+            border: 2px solid #ced4da;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .tabla-evaluacion .input-calificacion:focus {
+            outline: none;
+            border-color: #1ab192;
+            box-shadow: 0 0 0 3px rgba(26, 177, 146, 0.1);
+        }
+
+        .tabla-evaluacion .input-calificacion.input-invalido {
+            border-color: #dc3545;
+            background-color: #fff5f5;
+        }
+
+        .tabla-evaluacion .input-calificacion.input-warning {
+            border-color: #ffc107;
+            background-color: #fffbf0;
+        }
+
+        .tabla-evaluacion .textarea-observaciones {
+            width: 150px;
+            padding: 6px;
+            border: 2px solid #ced4da;
+            border-radius: 6px;
+            font-size: 12px;
+            resize: vertical;
+            min-height: 40px;
+            font-family: inherit;
+        }
+
+        .tabla-evaluacion .textarea-observaciones:focus {
+            outline: none;
+            border-color: #1ab192;
+            box-shadow: 0 0 0 3px rgba(26, 177, 146, 0.1);
+        }
+
+        .tabla-evaluacion .promedio-cell {
+            font-weight: 700;
+            font-size: 16px;
+            background-color: #f8f9fa;
+        }
+
+        .tabla-evaluacion .texto-verde {
+            color: #28a745;
+        }
+
+        .tabla-evaluacion .texto-amarillo {
+            color: #ffc107;
+        }
+
+        .tabla-evaluacion .texto-rojo {
+            color: #dc3545;
+        }
+
+        .tabla-evaluacion .fila-modificada {
+            background-color: #fff9e6;
+        }
+
+        /* ⚠️ ALERTAS DE ESTUDIANTES EN RIESGO */
+        .tabla-evaluacion .fila-en-riesgo {
+            background-color: #fff5f5 !important;
+            border-left: 4px solid #dc3545 !important;
+            animation: pulseWarning 2s ease-in-out infinite;
+        }
+
+        .tabla-evaluacion .fila-en-riesgo .nombre-estudiante::before {
+            content: "⚠️ ";
+            color: #dc3545;
+            font-size: 16px;
+            margin-right: 5px;
+        }
+
+        .tabla-evaluacion .fila-en-riesgo:hover {
+            background-color: #ffe5e5 !important;
+        }
+
+        @keyframes pulseWarning {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(220, 53, 69, 0);
+            }
+            50% {
+                box-shadow: 0 0 0 4px rgba(220, 53, 69, 0.2);
+            }
+        }
+
+        /* 🎯 INDICADOR DE AUTOGUARDADO */
+        .autoguardado-indicator {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #1ab192 0%, #0f8f7a 100%);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 50px;
+            box-shadow: 0 4px 16px rgba(26, 177, 146, 0.4);
+            display: none;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            z-index: 9999;
+            animation: slideUp 0.3s ease;
+        }
+
+        .autoguardado-indicator.show {
+            display: flex;
+        }
+
+        .autoguardado-indicator i {
+            font-size: 16px;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 📥 BOTONES DE EXPORTACIÓN */
+        .btn-exportar {
+            background: linear-gradient(135deg, #0f8f7a 0%, #0d7a68 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(15, 143, 122, 0.3);
+        }
+
+        .btn-exportar:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(15, 143, 122, 0.4);
+        }
+
+        .btn-exportar i {
+            font-size: 16px;
+        }
+
+        .tabla-evaluacion .btn-guardar-fila {
+            background: linear-gradient(135deg, #1ab192 0%, #16957a 100%);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(26, 177, 146, 0.3);
+        }
+
+        .tabla-evaluacion .btn-guardar-fila:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(26, 177, 146, 0.4);
+        }
+
+        .tabla-evaluacion .btn-guardar-fila:active {
+            transform: translateY(0);
+        }
+
+        /* Tabla de calificación final */
+        .tabla-final {
+            font-size: 14px;
+        }
+
+        .tabla-final thead th {
+            background: #343a40;
+            padding: 15px 10px;
+        }
+
+        .tabla-final .col-promedio-final {
+            background: #1ab192 !important;
+        }
+
+        .tabla-final .col-estado {
+            background: #495057 !important;
+        }
+
+        /* Botones de acción */
+        .botones-accion-evaluacion {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* 📱 RESPONSIVE MEJORADO */
+        @media (max-width: 1024px) {
+            .estadisticas-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .formato-texto {
+                max-width: 200px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .estadisticas-container {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar-menu {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .navbar-menu li a span {
+                display: none;
+            }
+
+            .formato-activo-navbar {
+                width: 100%;
+                justify-content: center;
+                order: -1;
+            }
+
+            .formato-texto {
+                max-width: 150px;
+                font-size: 12px;
+            }
+
+            .tabs-header {
+                justify-content: center;
+            }
+
+            .tab-button {
+                font-size: 12px;
+                padding: 10px 15px;
+            }
+
+            .tabla-evaluacion {
+                font-size: 11px;
+            }
+
+            .tabla-evaluacion .input-calificacion {
+                width: 45px;
+                padding: 4px;
+                font-size: 11px;
+            }
+
+            .tabla-evaluacion thead th {
+                padding: 8px 4px;
+                font-size: 10px;
+            }
+
+            .botones-accion-evaluacion {
+                flex-direction: column;
+            }
+
+            .autoguardado-indicator {
+                bottom: 10px;
+                right: 10px;
+                font-size: 11px;
+                padding: 8px 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .tarjeta-estadistica {
+                padding: 15px;
+            }
+
+            .tarjeta-estadistica-icono {
+                font-size: 32px;
+            }
+
+            .tarjeta-estadistica-valor {
+                font-size: 28px;
+            }
+
+            .tabla-evaluacion {
+                font-size: 10px;
+            }
+
+            .tabla-evaluacion .input-calificacion {
+                width: 40px;
+                padding: 3px;
+            }
+        }
+
+        /* 🎨 MEJORAS VISUALES ADICIONALES */
+        .tarjeta-estadistica {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tarjeta-estadistica::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .tabla-evaluacion tbody tr {
+            transition: all 0.3s ease;
+        }
+
+        .tabla-evaluacion tbody tr:hover {
+            background-color: #f8f9fa;
+            transform: scale(1.01);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        /* 🌟 TOOLTIPS */
+        [title] {
+            position: relative;
+        }
+
+        /* 💫 ANIMACIONES SUAVES */
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 🎯 MEJOR ENFOQUE EN INPUTS */
+        .tabla-evaluacion .input-calificacion:focus,
+        .tabla-evaluacion .textarea-observaciones:focus {
+            outline: none;
+            border-color: #1ab192;
+            box-shadow: 0 0 0 4px rgba(26, 177, 146, 0.15);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <!-- ========================================= -->
+    <!-- HEADER PRINCIPAL -->
+    <!-- ========================================= -->
+    <header class="header-principal">
+        <div class="contenedor">
+            <div class="header-logo">
+                <img src="uttn.png" alt="UTTN Logo">
+            </div>
+            <div>
+                <h1><i class="fas fa-graduation-cap"></i> Sistema de Evaluación</h1>
+                <p>Universidad Tecnológica de Tamaulipas Norte</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================= -->
+    <!-- NAVBAR DE NAVEGACIÓN CON FORMATO ACTIVO -->
+    <!-- ========================================= -->
+    <nav class="navbar-sistema">
+        <div class="navbar-content">
+            <ul class="navbar-menu">
+                <li><a href="configuracion.html"><i class="fas fa-cog"></i> <span>Configuración</span></a></li>
+                <li><a href="estudiantes.html"><i class="fas fa-users"></i> <span>Estudiantes</span></a></li>
+                <li><a href="evaluacion.html" class="active"><i class="fas fa-chart-bar"></i> <span>Evaluación</span></a></li>
+                <li><a href="reportes.html"><i class="fas fa-file-alt"></i> <span>Reportes</span></a></li>
+            </ul>
+
+            <!-- FORMATO ACTIVO -->
+            <div class="formato-activo-navbar" id="formatoActivoNavbar">
+                <i class="fas fa-folder-open"></i>
+                <span class="formato-texto" id="formatoTextoNavbar">Cargando formato...</span>
+                <button class="btn-cambiar-formato" onclick="mostrarSelectorFormatosRapido()" title="Cambiar formato">
+                    <i class="fas fa-exchange-alt"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========================================= -->
+    <!-- CONTENIDO PRINCIPAL -->
+    <!-- ========================================= -->
+    <main class="contenedor main-content">
+
+        <!-- MENSAJE SIN FORMATO ACTIVO -->
+        <div id="sinFormatoActivo" style="display: none;">
+            <div style="background: #f5f5f5; border: 2px dashed #ccc; border-radius: 15px; padding: 60px 40px; text-align: center; max-width: 600px; margin: 80px auto;">
+                <div style="font-size: 80px; color: #ccc; margin-bottom: 20px;">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                <h2 style="color: #333; margin-bottom: 15px; font-size: 1.8em;">No hay formato activo</h2>
+                <p style="color: #666; font-size: 1.1em; margin-bottom: 30px; line-height: 1.6;">
+                    Para realizar evaluaciones, primero debes seleccionar o crear un formato de evaluación.
+                </p>
+                <button onclick="window.location.href='configuracion.html'" style="background: #1ab192; color: white; border: none; padding: 15px 30px; border-radius: 8px; font-size: 1.1em; font-weight: bold; cursor: pointer; transition: all 0.3s; box-shadow: 0 4px 12px rgba(26, 177, 146, 0.3);" onmouseover="this.style.background='#0f8f7a'; this.style.transform='translateY(-2px)'" onmouseout="this.style.background='#1ab192'; this.style.transform='translateY(0)'">
+                    <i class="fas fa-cog"></i> Ir a Configuración
+                </button>
+            </div>
+        </div>
+
+        <!-- CONTENIDO CON FORMATO -->
+        <div id="contenidoConFormato">
+            <!-- Información del Formato -->
+        <div class="card-info fade-in-up" style="margin-bottom: 25px;">
+            <h2><i class="fas fa-clipboard"></i> Información del Formato</h2>
+            <div id="infoFormato">
+                <div style="text-align: center; padding: 20px;">
+                    <i class="fas fa-spinner fa-spin fa-2x" style="color: #1ab192;"></i>
+                    <p style="margin-top: 10px;">Cargando información...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tarjetas de Estadísticas -->
+        <div class="estadisticas-container fade-in-up">
+            <!-- Total Estudiantes -->
+            <div class="tarjeta-estadistica total">
+                <div class="tarjeta-estadistica-icono">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="tarjeta-estadistica-info">
+                    <div class="tarjeta-estadistica-titulo">Total Estudiantes</div>
+                    <div class="tarjeta-estadistica-valor" id="totalEstudiantes">0</div>
+                </div>
+            </div>
+
+            <!-- Promedio Grupal -->
+            <div class="tarjeta-estadistica promedio">
+                <div class="tarjeta-estadistica-icono">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="tarjeta-estadistica-info">
+                    <div class="tarjeta-estadistica-titulo">Promedio Grupal</div>
+                    <div class="tarjeta-estadistica-valor" id="promedioGrupal">0.0</div>
+                </div>
+            </div>
+
+            <!-- Aprobados -->
+            <div class="tarjeta-estadistica aprobados">
+                <div class="tarjeta-estadistica-icono">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="tarjeta-estadistica-info">
+                    <div class="tarjeta-estadistica-titulo">Aprobados</div>
+                    <div class="tarjeta-estadistica-valor" id="aprobados">0</div>
+                </div>
+            </div>
+
+            <!-- Reprobados -->
+            <div class="tarjeta-estadistica reprobados">
+                <div class="tarjeta-estadistica-icono">
+                    <i class="fas fa-times-circle"></i>
+                </div>
+                <div class="tarjeta-estadistica-info">
+                    <div class="tarjeta-estadistica-titulo">Reprobados</div>
+                    <div class="tarjeta-estadistica-valor" id="reprobados">0</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabs de Unidades -->
+        <div class="tabs-unidades-container fade-in-up">
+            <!-- Header de los Tabs -->
+            <div class="tabs-header" id="tabsHeader">
+                <div style="text-align: center; padding: 20px; width: 100%;">
+                    <i class="fas fa-spinner fa-spin fa-2x" style="color: #1ab192;"></i>
+                    <p style="margin-top: 10px;">Cargando unidades...</p>
+                </div>
+            </div>
+
+            <!-- Cuerpo de los Tabs -->
+            <div class="tabs-body">
+                <div id="tabsContent">
+                    <!-- El contenido de cada tab se llenará dinámicamente -->
+                </div>
+
+                <!-- Botones de Acción -->
+                <div class="botones-accion-evaluacion">
+                    <button type="button" class="btn-secundario" id="btnRegresar">
+                        <i class="fas fa-arrow-left"></i> Regresar a Estudiantes
+                    </button>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <button type="button" class="btn-exportar" id="btnExportarExcel">
+                            <i class="fas fa-file-excel"></i> Exportar Excel
+                        </button>
+                        <button type="button" class="btn-exportar" id="btnExportarPDF">
+                            <i class="fas fa-file-pdf"></i> Exportar PDF
+                        </button>
+                        <button type="button" class="btn-principal" id="btnGuardarTodo">
+                            <i class="fas fa-save"></i> Guardar Todo
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div> <!-- Cierre de contenidoConFormato -->
+
+    </main>
+
+    <!-- ========================================= -->
+    <!-- INDICADOR DE AUTOGUARDADO -->
+    <!-- ========================================= -->
+    <div class="autoguardado-indicator" id="autoguardadoIndicator">
+        <i class="fas fa-sync-alt fa-spin"></i>
+        <span id="autoguardadoTexto">Guardando automáticamente...</span>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- FOOTER ESTILO UTT -->
+    <!-- ========================================= -->
+    <footer class="footer-utt">
+        <div class="footer-content">
+            <div class="footer-copyright">
+                © 2025 - Universidad Tecnológica de Tamaulipas Norte
+            </div>
+            <div class="footer-help">
+                ¿Necesitas ayuda? Contacta el departamento de soporte al correo
+                <a href="mailto:soporte.sistemas@uttn.mx">soporte.sistemas@uttn.mx</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Icono de ayuda flotante -->
+    <div class="footer-help-icon" title="Ayuda" onclick="alert('Contacta a soporte.sistemas@uttn.mx para ayuda')">
+        <i class="fas fa-question"></i>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- SCRIPTS -->
+    <!-- ========================================= -->
+    <!-- Librería para exportar a Excel -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <!-- Librería para exportar a PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/evaluacion.js"></script>
+    <script>
+        // Verificar si hay formato activo al cargar la página
+        function verificarFormatoActivo() {
+            const formatoActivo = localStorage.getItem('formatoActivo');
+            const sinFormatoDiv = document.getElementById('sinFormatoActivo');
+            const contenidoConFormatoDiv = document.getElementById('contenidoConFormato');
+
+            if (!formatoActivo || formatoActivo === 'null') {
+                // No hay formato activo - mostrar mensaje
+                sinFormatoDiv.style.display = 'block';
+                contenidoConFormatoDiv.style.display = 'none';
+            } else {
+                // Hay formato activo - mostrar contenido normal
+                sinFormatoDiv.style.display = 'none';
+                contenidoConFormatoDiv.style.display = 'block';
+            }
+        }
+
+        // Ejecutar al cargar la página
+        verificarFormatoActivo();
+    </script>
+</body>
+</html>

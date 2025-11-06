@@ -1,0 +1,692 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estudiantes - Sistema de Evaluación</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* 🎨 ESTILOS GESTOR-USUARIOS UTT */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Helvetica, Arial, sans-serif !important;
+            background: #ffffff !important;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            margin: 0;
+        }
+
+        .main-content {
+            flex: 1;
+            background: #ffffff;
+        }
+
+        /* HEADER ESTILO GESTOR-USUARIOS */
+        .header-principal {
+            background-color: #1ab192 !important;
+            background-image: none !important;
+            color: white;
+            padding: 0.25rem 2rem !important;
+            width: 100%;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1) !important;
+            position: relative;
+        }
+
+        .header-principal::before {
+            display: none !important;
+        }
+
+        .header-principal .contenedor {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 80px;
+            max-width: 100%;
+            padding: 0;
+            gap: 0;
+        }
+
+        .header-logo {
+            width: auto !important;
+            height: 100px !important;
+            background: transparent !important;
+            border-radius: 0 !important;
+            padding: 0 !important;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25) !important;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header-logo img {
+            height: 100px !important;
+            width: auto !important;
+            object-fit: contain !important;
+            border-radius: 2px;
+        }
+
+        .header-principal h1,
+        .header-principal p,
+        .header-principal > div > div:not(.header-logo) {
+            display: none !important;
+        }
+
+        /* NAVBAR ESTILO BOOTSTRAP/GESTOR */
+        .navbar-sistema {
+            background: white !important;
+            border-bottom: 1px solid #ddd !important;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.05) !important;
+            position: sticky;
+            top: 0;
+            z-index: 998;
+            padding: 0 !important;
+        }
+
+        .navbar-sistema ul {
+            list-style: none;
+            display: flex;
+            padding: 0 2rem !important;
+            margin: 0 !important;
+            gap: 0;
+            max-width: 100%;
+        }
+
+        .navbar-sistema li {
+            margin: 0;
+        }
+
+        .navbar-sistema li a {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px !important;
+            color: #555 !important;
+            text-decoration: none;
+            font-weight: 500 !important;
+            font-size: 0.95em;
+            transition: all 0.2s ease !important;
+            border-bottom: 2px solid transparent !important;
+            border-radius: 0 !important;
+            background: transparent !important;
+        }
+
+        .navbar-sistema li a::before {
+            display: none !important;
+        }
+
+        .navbar-sistema li a:hover {
+            color: #1ab192 !important;
+            background: #f8f9fa !important;
+            border-bottom-color: #1ab192 !important;
+        }
+
+        .navbar-sistema li a.active {
+            color: #1ab192 !important;
+            background: rgba(26, 177, 146, 0.05) !important;
+            border-bottom-color: #1ab192 !important;
+            font-weight: 600 !important;
+        }
+
+        .navbar-sistema li a i {
+            margin-right: 8px;
+            font-size: 1em;
+        }
+
+        /* FORMATO ACTIVO EN NAVBAR */
+        .navbar-content {
+            max-width: 100% !important;
+            margin: 0 !important;
+            padding: 0 2rem !important;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: nowrap;
+            gap: 20px;
+        }
+
+        .formato-activo-navbar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(26, 177, 146, 0.1);
+            padding: 8px 15px;
+            border-radius: 8px;
+            border: 1px solid #1ab192;
+            font-size: 0.9em;
+        }
+
+        .formato-activo-navbar i {
+            color: #1ab192;
+            font-size: 1.1em;
+        }
+
+        .formato-texto {
+            color: #333;
+            font-weight: 500;
+            max-width: 300px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .btn-cambiar-formato {
+            background: #1ab192 !important;
+            color: white !important;
+            border: none;
+            padding: 6px 12px !important;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9em !important;
+        }
+
+        .btn-cambiar-formato:hover {
+            background: #138a75 !important;
+        }
+
+        .btn-cambiar-formato i {
+            margin: 0;
+        }
+
+        /* CONTENEDOR */
+        .contenedor {
+            max-width: 1200px !important;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* CARDS */
+        .card-info,
+        .card-tabla,
+        .card-contador {
+            background-color: #f5f5f5 !important;
+            padding: 25px 35px !important;
+            border-radius: 15px !important;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1) !important;
+            margin-bottom: 25px;
+            border: none !important;
+        }
+
+        .card-info h2,
+        .card-tabla h2 {
+            text-align: center;
+            font-family: Helvetica, Arial, sans-serif;
+            font-weight: bold !important;
+            font-size: 1.6em !important;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ccc !important;
+            padding-bottom: 10px;
+            color: #000 !important;
+            display: block !important;
+        }
+
+        .card-info h2 i,
+        .card-tabla h2 i {
+            display: none !important;
+        }
+
+        /* BOTONES */
+        button,
+        .btn,
+        .btn-principal,
+        .btn-success {
+            background-color: #1ab192 !important;
+            color: white !important;
+            padding: 10px 20px !important;
+            border: none !important;
+            border-radius: 5px !important;
+            font-weight: bold !important;
+            font-size: 1em !important;
+            cursor: pointer;
+            transition: background-color 0.3s ease !important;
+            box-shadow: none !important;
+        }
+
+        button:hover,
+        .btn:hover,
+        .btn-principal:hover,
+        .btn-success:hover {
+            background-color: #138a75 !important;
+        }
+
+        .btn-secundario {
+            background-color: #6c757d !important;
+        }
+
+        .btn-secundario:hover {
+            background-color: #5a6268 !important;
+        }
+
+        button i,
+        .btn i {
+            margin-right: 5px;
+        }
+
+        /* TABLAS */
+        .tabla-estudiantes {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        .tabla-estudiantes thead th {
+            background: #e9ecef;
+            color: #333;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid #ccc;
+        }
+
+        .tabla-estudiantes tbody td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .tabla-estudiantes tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        /* INFO GRID */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .info-item {
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+            border: 1px solid #e9ecef;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .info-value {
+            display: block;
+            margin-top: 5px;
+            color: #333;
+            font-size: 1em;
+        }
+
+        /* CONTADOR */
+        .card-contador {
+            text-align: center;
+            padding: 40px !important;
+            background: white !important;
+            background-image: none !important;
+        }
+
+        .card-contador::before {
+            display: none !important;
+        }
+
+        .contador-numero {
+            font-size: 3em;
+            font-weight: bold;
+            color: #1ab192;
+        }
+
+        .contador-texto {
+            font-size: 1.1em;
+            color: #666;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER PRINCIPAL -->
+    <header class="header-principal">
+        <div class="contenedor">
+            <div class="header-logo">
+                <img src="uttn.png" alt="UTTN Logo">
+            </div>
+        </div>
+    </header>
+
+    <!-- NAVBAR DE NAVEGACIÓN -->
+    <nav class="navbar-sistema">
+        <div class="navbar-content">
+            <ul class="navbar-menu">
+                <li><a href="configuracion.html"><i class="fas fa-cog"></i> <span>Configuración</span></a></li>
+                <li><a href="estudiantes.html" class="active"><i class="fas fa-users"></i> <span>Estudiantes</span></a></li>
+                <li><a href="evaluacion.html"><i class="fas fa-chart-bar"></i> <span>Evaluación</span></a></li>
+                <li><a href="reportes.html"><i class="fas fa-file-alt"></i> <span>Reportes</span></a></li>
+            </ul>
+
+            <!-- FORMATO ACTIVO -->
+            <div class="formato-activo-navbar" id="formatoActivoNavbar">
+                <i class="fas fa-folder-open"></i>
+                <span class="formato-texto" id="formatoTextoNavbar">Cargando formato...</span>
+                <button class="btn-cambiar-formato" onclick="mostrarSelectorFormatosRapido()" title="Cambiar formato">
+                    <i class="fas fa-exchange-alt"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========================================= -->
+    <!-- CONTENIDO PRINCIPAL -->
+    <!-- ========================================= -->
+    <main class="contenedor main-content">
+
+        <!-- MENSAJE SIN FORMATO ACTIVO -->
+        <div id="sinFormatoActivo" style="display: none;">
+            <div style="background: #f5f5f5; border: 2px dashed #ccc; border-radius: 15px; padding: 60px 40px; text-align: center; max-width: 600px; margin: 80px auto;">
+                <div style="font-size: 80px; color: #ccc; margin-bottom: 20px;">
+                    <i class="fas fa-folder-open"></i>
+                </div>
+                <h2 style="color: #333; margin-bottom: 15px; font-size: 1.8em;">No hay formato activo</h2>
+                <p style="color: #666; font-size: 1.1em; margin-bottom: 30px; line-height: 1.6;">
+                    Para gestionar estudiantes, primero debes seleccionar o crear un formato de evaluación.
+                </p>
+                <button onclick="window.location.href='configuracion.html'" style="background: #1ab192; color: white; border: none; padding: 15px 30px; border-radius: 8px; font-size: 1.1em; font-weight: bold; cursor: pointer; transition: all 0.3s; box-shadow: 0 4px 12px rgba(26, 177, 146, 0.3);" onmouseover="this.style.background='#0f8f7a'; this.style.transform='translateY(-2px)'" onmouseout="this.style.background='#1ab192'; this.style.transform='translateY(0)'">
+                    <i class="fas fa-cog"></i> Ir a Configuración
+                </button>
+            </div>
+        </div>
+
+        <!-- CONTENIDO CON FORMATO -->
+        <div id="contenidoConFormato">
+            <!-- Banner de Formato Activo -->
+            <div id="bannerFormatoActivo" style="display: none;"></div>
+
+            <!-- Botones de Gestión de Estudiantes -->
+        <div style="margin-bottom: 20px; display: flex; gap: 12px; justify-content: flex-end; flex-wrap: wrap;">
+            <button onclick="abrirModalGrupos()" class="btn-success">
+                <i class="fas fa-plus-circle"></i> Cargar Grupo
+            </button>
+            <button onclick="eliminarTodosEstudiantes()" class="btn-secundario">
+                <i class="fas fa-trash-alt"></i> Eliminar Todos
+            </button>
+        </div>
+
+        <!-- Tarjeta de Información del Formato -->
+        <div class="card-info fade-in-up">
+            <h2><i class="fas fa-clipboard"></i> Información del Formato</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">Maestro:</span>
+                    <span class="info-value" id="maestro">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Materia:</span>
+                    <span class="info-value" id="materia">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Grupo:</span>
+                    <span class="info-value" id="grupo">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Período:</span>
+                    <span class="info-value" id="periodo">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Plan:</span>
+                    <span class="info-value" id="plan">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Unidades:</span>
+                    <span class="info-value" id="unidades">-</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contador de Estudiantes -->
+        <div class="card-contador fade-in-up">
+            <div class="contador-numero" id="totalEstudiantes">0</div>
+            <div class="contador-texto">Total de Estudiantes</div>
+        </div>
+
+        <!-- Tabla de Estudiantes -->
+        <div class="card-tabla fade-in-up">
+            <h2><i class="fas fa-users"></i> Lista de Estudiantes</h2>
+            <div class="table-responsive">
+                <table class="tabla-estudiantes">
+                    <thead>
+                        <tr>
+                            <th style="width: 80px; text-align: center;">No.</th>
+                            <th style="width: 150px;">Matrícula</th>
+                            <th>Nombre Completo</th>
+                            <th style="width: 250px;">Correo Electrónico</th>
+                            <th style="width: 120px; text-align: center;">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaEstudiantes">
+                        <tr>
+                            <td colspan="5" style="text-align: center; padding: 40px;">
+                                <i class="fas fa-spinner fa-spin fa-2x" style="color: #1ab192;"></i>
+                                <p style="margin-top: 15px; color: #6c757d;">Cargando estudiantes...</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Botones de Acción -->
+            <div class="form-actions">
+                <button type="button" class="btn-secundario" onclick="window.location.href='configuracion.html'">
+                    <i class="fas fa-arrow-left"></i> Regresar
+                </button>
+                <button type="button" class="btn-principal" onclick="continuarEvaluacion()">
+                    Continuar a Evaluación <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+        </div> <!-- Cierre de contenidoConFormato -->
+    </main>
+
+    <!-- ========================================= -->
+    <!-- MODAL DE SELECCIÓN DE GRUPOS -->
+    <!-- ========================================= -->
+    <div id="modalGrupos" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 9999; overflow-y: auto;">
+        <div style="background: white; margin: 50px auto; max-width: 900px; border-radius: 16px; padding: 30px; max-height: 85vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,0.3);">
+
+            <!-- Header del Modal -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 3px solid #1ab192; padding-bottom: 15px;">
+                <h2 style="margin: 0; color: #1ab192; font-weight: 700;">
+                    <i class="fa fa-users"></i> Seleccionar Grupo
+                </h2>
+                <button onclick="cerrarModalGrupos()" style="background: none; border: none; font-size: 32px; cursor: pointer; color: #666; line-height: 1; transition: all 0.3s; width: 40px; height: 40px; border-radius: 50%;" onmouseover="this.style.color='#dc3545'; this.style.background='#f8f9fa';" onmouseout="this.style.color='#666'; this.style.background='transparent';">
+                    ×
+                </button>
+            </div>
+
+            <!-- Sección de Filtros -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr auto; gap: 15px; margin-bottom: 25px; background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); padding: 20px; border-radius: 12px;">
+                <div>
+                    <label style="display: block; margin-bottom: 8px; font-weight: bold; color: #495057; font-size: 14px;">
+                        <i class="fa fa-graduation-cap"></i> Filtrar por Carrera:
+                    </label>
+                    <select id="filtroCarrera" onchange="aplicarFiltros()" style="width: 100%; padding: 10px; border: 2px solid #e9ecef; border-radius: 8px; font-size: 14px; cursor: pointer; transition: all 0.3s;" onfocus="this.style.borderColor='#1ab192'" onblur="this.style.borderColor='#e9ecef'">
+                        <option value="">Todas las carreras</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 8px; font-weight: bold; color: #495057; font-size: 14px;">
+                        <i class="fa fa-calendar"></i> Filtrar por Cuatrimestre:
+                    </label>
+                    <select id="filtroCuatrimestre" onchange="aplicarFiltros()" style="width: 100%; padding: 10px; border: 2px solid #e9ecef; border-radius: 8px; font-size: 14px; cursor: pointer; transition: all 0.3s;" onfocus="this.style.borderColor='#1ab192'" onblur="this.style.borderColor='#e9ecef'">
+                        <option value="">Todos los cuatrimestres</option>
+                    </select>
+                </div>
+                <div style="display: flex; align-items: flex-end;">
+                    <button onclick="limpiarFiltros()" style="padding: 10px 20px; background: #6c757d; color: white; border: none; border-radius: 8px; cursor: pointer; white-space: nowrap; font-size: 14px; font-weight: 600; transition: all 0.3s; box-shadow: 0 2px 8px rgba(0,0,0,0.1);" onmouseover="this.style.background='#5a6268'; this.style.transform='translateY(-2px)';" onmouseout="this.style.background='#6c757d'; this.style.transform='translateY(0)';">
+                        <i class="fa fa-eraser"></i> Limpiar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Loading Spinner -->
+            <div id="loadingGrupos" style="display: none; text-align: center; padding: 40px;">
+                <i class="fa fa-spinner fa-spin fa-3x" style="color: #1ab192;"></i>
+                <p style="margin-top: 15px; color: #6c757d; font-size: 16px;">Cargando grupos...</p>
+            </div>
+
+            <!-- Lista de Grupos (se llena dinámicamente) -->
+            <div id="listaGrupos" style="max-height: 450px; overflow-y: auto; padding-right: 10px;">
+                <!-- Los grupos se cargarán aquí dinámicamente con JavaScript -->
+            </div>
+
+            <!-- Footer del Modal -->
+            <div style="margin-top: 20px; text-align: right; padding-top: 15px; border-top: 2px solid #e9ecef;">
+                <button onclick="cerrarModalGrupos()" class="btn-secundario">
+                    Cancelar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- SCRIPTS -->
+    <!-- ========================================= -->
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/estudiantes.js"></script>
+
+    <script>
+        // Función para mostrar selector de formatos rápido
+        window.mostrarSelectorFormatosRapido = async function() {
+            const existing = document.getElementById('modalFormatosRapido');
+            if (existing) {
+                existing.remove();
+            }
+
+            const modalHtml = `
+                <div id="modalFormatosRapido" style="display: block; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 9999; overflow-y: auto;">
+                    <div style="background: white; margin: 50px auto; max-width: 900px; border-radius: 16px; padding: 30px; max-height: 85vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,0.3);">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 3px solid #1ab192; padding-bottom: 15px;">
+                            <h2 style="margin: 0; color: #1ab192; font-weight: 700;">
+                                <i class="fa fa-folder-open"></i> Seleccionar Formato
+                            </h2>
+                            <button onclick="cerrarModalFormatosRapido()" style="background: none; border: none; font-size: 32px; cursor: pointer; color: #666;">×</button>
+                        </div>
+                        <div id="listaFormatosRapido" style="padding: 20px;">
+                            <div style="text-align:center; padding:40px;">
+                                <i class="fa fa-spinner fa-spin" style="font-size:28px; color:#1ab192;"></i>
+                                <p style="margin-top:12px; color:#6c757d;">Cargando formatos...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.body.insertAdjacentHTML('beforeend', modalHtml);
+
+            try {
+                const resultado = await API.getFormatosDocente(1);
+                const listaDiv = document.getElementById('listaFormatosRapido');
+
+                if (!resultado || !resultado.success || !resultado.formatos || resultado.formatos.length === 0) {
+                    listaDiv.innerHTML = `
+                        <div style="text-align:center; padding: 40px; color: #6c757d;">
+                            <p>No hay formatos disponibles.</p>
+                            <button class="btn-principal" onclick="window.location.href='configuracion.html'" style="margin-top: 15px;">
+                                Crear Nuevo Formato
+                            </button>
+                        </div>
+                    `;
+                    return;
+                }
+
+                let html = '';
+                resultado.formatos.forEach(formato => {
+                    html += `
+                        <div class="formato-item" onclick="seleccionarFormatoRapido(${formato.IdFormatoCalificacion})" style="cursor: pointer; padding: 15px; border: 2px solid #e9ecef; border-radius: 8px; margin-bottom: 15px; transition: all 0.3s; background: white;">
+                            <div style="display: flex; gap: 15px; align-items: center;">
+                                <div style="font-size: 32px; color: #1ab192;">
+                                    <i class="fa fa-folder"></i>
+                                </div>
+                                <div style="flex: 1;">
+                                    <div style="font-weight: 700; font-size: 16px; color: #212529; margin-bottom: 5px;">
+                                        ${formato.Materia}
+                                    </div>
+                                    <div style="font-size: 14px; color: #6c757d;">
+                                        <strong>Maestro:</strong> ${formato.NombreMaestro} |
+                                        <strong>Grupo:</strong> ${formato.Cuatrimestre} - ${formato.Grupo} |
+                                        <strong>Período:</strong> ${formato.PeriodoEscolar}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                listaDiv.innerHTML = html;
+
+                const items = listaDiv.querySelectorAll('.formato-item');
+                items.forEach(item => {
+                    item.addEventListener('mouseenter', () => {
+                        item.style.borderColor = '#1ab192';
+                        item.style.transform = 'translateY(-2px)';
+                        item.style.boxShadow = '0 4px 12px rgba(26, 177, 146, 0.2)';
+                    });
+                    item.addEventListener('mouseleave', () => {
+                        item.style.borderColor = '#e9ecef';
+                        item.style.transform = 'translateY(0)';
+                        item.style.boxShadow = 'none';
+                    });
+                });
+
+            } catch (error) {
+                console.error('Error al cargar formatos:', error);
+                const listaDiv = document.getElementById('listaFormatosRapido');
+                listaDiv.innerHTML = `
+                    <div style="text-align:center; padding: 40px; color: #dc3545;">
+                        <p>Error al conectar con el servidor.</p>
+                        <p style="font-size: 14px; margin-top: 10px;">Verifica tu conexión e intenta de nuevo.</p>
+                        <button class="btn-principal" onclick="mostrarSelectorFormatosRapido()" style="margin-top: 15px;">
+                            Reintentar
+                        </button>
+                    </div>
+                `;
+            }
+        };
+
+        window.cerrarModalFormatosRapido = function() {
+            const modal = document.getElementById('modalFormatosRapido');
+            if (modal) {
+                modal.remove();
+            }
+        };
+
+        window.seleccionarFormatoRapido = function(idFormato) {
+            localStorage.setItem('formatoActivo', JSON.stringify({ idFormato: idFormato }));
+            cerrarModalFormatosRapido();
+            window.location.reload();
+        };
+
+        // Verificar si hay formato activo al cargar la página
+        function verificarFormatoActivo() {
+            const formatoActivo = localStorage.getItem('formatoActivo');
+            const sinFormatoDiv = document.getElementById('sinFormatoActivo');
+            const contenidoConFormatoDiv = document.getElementById('contenidoConFormato');
+
+            if (!formatoActivo || formatoActivo === 'null') {
+                // No hay formato activo - mostrar mensaje
+                sinFormatoDiv.style.display = 'block';
+                contenidoConFormatoDiv.style.display = 'none';
+            } else {
+                // Hay formato activo - mostrar contenido normal
+                sinFormatoDiv.style.display = 'none';
+                contenidoConFormatoDiv.style.display = 'block';
+            }
+        }
+
+        // Ejecutar al cargar la página
+        verificarFormatoActivo();
+    </script>
+</body>
+</html>
